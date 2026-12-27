@@ -1,0 +1,14 @@
+{
+  "tool": "Example Web Review",
+  "findings": [
+    {
+      "id": "WEB-001",
+      "title": "Missing Content-Security-Policy",
+      "severity": "medium",
+      "status": "open",
+      "description": "The response did not include a Content-Security-Policy header.",
+      "evidence": "content-security-policy header absent",
+      "recommendation": "Define a restrictive policy appropriate to the application."
+    }
+  ]
+}
