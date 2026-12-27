@@ -29,7 +29,7 @@ def _first(record: dict[str, Any], names: tuple[str, ...], default: str = "") ->
 
 
 def _clean(value: str) -> str:
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def normalize_record(record: dict[str, Any], source_file: str, source_tool: str = "") -> Finding | None:
