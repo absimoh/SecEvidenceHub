@@ -33,9 +33,8 @@ def main() -> int:
     print(f"Imported: {report.total_findings}; unique: {report.unique_findings}")
     print(f"Markdown report: {markdown_path}")
     print(f"JSON report: {args.json_output}")
-    if all(item.error for item in summaries):
-        return 2
-    return 0
+    # A partial import is still useful, but signal that at least one input failed.
+    return 2 if any(item.error for item in summaries) else 0
 
 
 if __name__ == "__main__":
