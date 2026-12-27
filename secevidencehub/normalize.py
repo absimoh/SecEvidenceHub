@@ -6,15 +6,18 @@ from typing import Any
 from .models import Finding
 
 ALIASES = {
-    "identifier": ("id", "rule_id", "check_id", "code", "finding_id"),
-    "title": ("title", "name", "message", "summary"),
+    "identifier": ("id", "rule_id", "check_id", "code", "finding_id", "case_id", "header"),
+    "title": ("title", "name", "message", "summary", "category", "agent"),
     "severity": ("severity", "risk", "priority", "level"),
     "status": ("status", "state", "result"),
-    "description": ("description", "details", "rationale"),
-    "evidence": ("evidence", "proof", "observed", "matched_value"),
-    "recommendation": ("recommendation", "remediation", "fix", "mitigation"),
+    "description": ("description", "details", "detail", "rationale", "summary"),
+    "evidence": ("evidence", "proof", "observed", "matched_value", "location", "header"),
+    "recommendation": ("recommendation", "remediation", "fix", "mitigation", "defensive_recommendation"),
 }
-CONTAINERS = ("findings", "results", "issues", "vulnerabilities", "checks")
+CONTAINERS = (
+    "findings", "results", "issues", "vulnerabilities", "checks",
+    "key_findings", "defensive_recommendations", "recommendations",
+)
 
 
 def _first(record: dict[str, Any], names: tuple[str, ...], default: str = "") -> str:
@@ -26,7 +29,7 @@ def _first(record: dict[str, Any], names: tuple[str, ...], default: str = "") ->
 
 
 def _clean(value: str) -> str:
-    return re.sub(r"\s+", " ", value).strip()
+    return re.sub(r"\\s+", " ", value).strip()
 
 
 def normalize_record(record: dict[str, Any], source_file: str, source_tool: str = "") -> Finding | None:
