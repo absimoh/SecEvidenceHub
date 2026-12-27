@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec-evidence-hub"
+version = "0.1.0"
+description = "A local evidence normalizer and report aggregator for security assessment outputs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Abbas Al-Mokhtafi" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.5.0"]
+
+[project.scripts]
+sechub = "secevidencehub.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["secevidencehub*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
