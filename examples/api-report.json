@@ -1,0 +1,13 @@
+{
+  "tool": "Example API Review",
+  "results": [
+    {
+      "rule_id": "API-005",
+      "name": "Server URL uses HTTP",
+      "risk": "high",
+      "state": "needs-review",
+      "details": "An API server URL uses an unencrypted HTTP scheme.",
+      "remediation": "Use HTTPS for production API endpoints."
+    }
+  ]
+}
